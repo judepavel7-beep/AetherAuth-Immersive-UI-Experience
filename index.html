@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherAuth — Enter the Ether</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ CANVAS BACKGROUND -->
+  <canvas id="aether-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════ AMBIENT ORBS -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb--a"></div>
+    <div class="orb orb--b"></div>
+    <div class="orb orb--c"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ GRID OVERLAY -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════ MAIN WRAPPER -->
+  <main class="stage" id="stage">
+
+    <!-- ────── BRAND ────── -->
+    <header class="brand" aria-label="AetherAuth branding">
+      <div class="brand__sigil">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="url(#sg)" stroke-width="1.5"/>
+          <path d="M20 6 L34 29 H6 Z" stroke="url(#sg2)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="3" fill="url(#sg3)"/>
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DF9FF"/>
+              <stop offset="100%" stop-color="#A855F7"/>
+            </linearGradient>
+            <linearGradient id="sg2" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#7DF9FF"/>
+            </linearGradient>
+            <radialGradient id="sg3" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff"/>
+              <stop offset="100%" stop-color="#7DF9FF"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand__name">AetherAuth</span>
+    </header>
+
+    <!-- ────── CARD SCENE ────── -->
+    <div class="card-scene" id="cardScene" role="region" aria-label="Authentication panel">
+
+      <!-- ── TAB SWITCHER ── -->
+      <div class="tabs" role="tablist" aria-label="Switch between login and register">
+        <button class="tab tab--active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin" data-target="login">
+          <span>Sign In</span>
+        </button>
+        <button class="tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="panelRegister" data-target="register">
+          <span>Create Account</span>
+        </button>
+        <div class="tabs__slider" id="tabsSlider" aria-hidden="true"></div>
+      </div>
+
+      <!-- ── PANELS TRACK ── -->
+      <div class="panels-track" id="panelsTrack" aria-live="polite">
+
+        <!-- ════ LOGIN PANEL ════ -->
+        <section class="panel" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+
+          <div class="panel__header">
+            <h1 class="panel__title">Welcome back</h1>
+            <p class="panel__subtitle">Enter the Aether. Your session awaits.</p>
+          </div>
+
+          <form class="form" id="loginForm" novalidate autocomplete="off">
+
+            <!-- Email -->
+            <div class="field" id="field-login-email">
+              <input class="field__input" type="email" id="loginEmail" name="email"
+                     placeholder=" " autocomplete="email" aria-required="true"
+                     aria-describedby="login-email-err" />
+              <label class="field__label" for="loginEmail">Email address</label>
+              <div class="field__border"></div>
+              <div class="field__glow"></div>
+              <span class="field__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+              </span>
+              <span class="field__error" id="login-email-err" role="alert"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="field" id="field-login-pass">
+              <input class="field__input" type="password" id="loginPass" name="password"
+                     placeholder=" " autocomplete="current-password" aria-required="true"
+                     aria-describedby="login-pass-err" />
+              <label class="field__label" for="loginPass">Password</label>
+              <div class="field__border"></div>
+              <div class="field__glow"></div>
+              <span class="field__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <button type="button" class="field__toggle" aria-label="Toggle password visibility" tabindex="0">
+                <svg class="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+              <span class="field__error" id="login-pass-err" role="alert"></span>
+            </div>
+
+            <!-- Forgot link -->
+            <div class="form__meta">
+              <a href="#" class="form__link" tabindex="0">Forgot password?</a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn--primary" id="loginBtn">
+              <span class="btn__text">Sign In</span>
+              <span class="btn__loader" aria-hidden="true"></span>
+              <span class="btn__ripple" aria-hidden="true"></span>
+              <div class="btn__shine" aria-hidden="true"></div>
+            </button>
+
+            <!-- Divider -->
+            <div class="divider" aria-hidden="true">
+              <span>or continue with</span>
+            </div>
+
+            <!-- Social -->
+            <div class="socials">
+              <button type="button" class="social-btn" aria-label="Sign in with Google">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M5.27 9.77A7.18 7.18 0 0112 4.8c1.7 0 3.22.62 4.41 1.63l3.29-3.29A11.96 11.96 0 0012 .8 12 12 0 001.14 7.47l4.13 3.3z"/><path fill="#FBBC05" d="M16.04 19.41A7.18 7.18 0 0112 20.8c-2.98 0-5.56-1.82-6.73-4.44L1.14 19.6A12 12 0 0012 24.8c2.92 0 5.7-1.05 7.79-2.95l-3.75-2.44z"/><path fill="#4285F4" d="M23.2 12.8c0-.78-.07-1.55-.2-2.29H12v4.34h6.28a5.37 5.37 0 01-2.24 3.52l3.75 2.44C21.98 18.92 23.2 16.08 23.2 12.8z"/><path fill="#34A853" d="M5.27 14.36A7.22 7.22 0 014.8 12c0-.82.14-1.61.4-2.34L1.07 6.4A11.96 11.96 0 00.8 12c0 1.93.46 3.76 1.27 5.38l4.2-3.02z"/></svg>
+                <span>Google</span>
+              </button>
+              <button type="button" class="social-btn" aria-label="Sign in with GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.74-1.33-1.74-1.09-.74.08-.73.08-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0024 12C24 5.37 18.63 0 12 0z"/></svg>
+                <span>GitHub</span>
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ════ REGISTER PANEL ════ -->
+        <section class="panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+
+          <div class="panel__header">
+            <h1 class="panel__title">Create account</h1>
+            <p class="panel__subtitle">Join the Aether. Shape what comes next.</p>
+          </div>
+
+          <form class="form" id="registerForm" novalidate autocomplete="off">
+
+            <!-- Name row -->
+            <div class="form__row">
+              <div class="field" id="field-reg-fname">
+                <input class="field__input" type="text" id="regFirstName" name="firstName"
+                       placeholder=" " autocomplete="given-name" aria-required="true"
+                       aria-describedby="reg-fname-err" />
+                <label class="field__label" for="regFirstName">First name</label>
+                <div class="field__border"></div>
+                <div class="field__glow"></div>
+                <span class="field__error" id="reg-fname-err" role="alert"></span>
+              </div>
+              <div class="field" id="field-reg-lname">
+                <input class="field__input" type="text" id="regLastName" name="lastName"
+                       placeholder=" " autocomplete="family-name" aria-required="true"
+                       aria-describedby="reg-lname-err" />
+                <label class="field__label" for="regLastName">Last name</label>
+                <div class="field__border"></div>
+                <div class="field__glow"></div>
+                <span class="field__error" id="reg-lname-err" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="field" id="field-reg-email">
+              <input class="field__input" type="email" id="regEmail" name="email"
+                     placeholder=" " autocomplete="email" aria-required="true"
+                     aria-describedby="reg-email-err" />
+              <label class="field__label" for="regEmail">Email address</label>
+              <div class="field__border"></div>
+              <div class="field__glow"></div>
+              <span class="field__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+              </span>
+              <span class="field__error" id="reg-email-err" role="alert"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="field" id="field-reg-pass">
+              <input class="field__input" type="password" id="regPass" name="password"
+                     placeholder=" " autocomplete="new-password" aria-required="true"
+                     aria-describedby="reg-pass-err" />
+              <label class="field__label" for="regPass">Password</label>
+              <div class="field__border"></div>
+              <div class="field__glow"></div>
+              <span class="field__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <button type="button" class="field__toggle" aria-label="Toggle password visibility">
+                <svg class="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+              <span class="field__error" id="reg-pass-err" role="alert"></span>
+            </div>
+
+            <!-- Password strength -->
+            <div class="strength" id="strengthMeter" aria-label="Password strength">
+              <div class="strength__bars">
+                <span class="strength__bar"></span>
+                <span class="strength__bar"></span>
+                <span class="strength__bar"></span>
+                <span class="strength__bar"></span>
+              </div>
+              <span class="strength__label" id="strengthLabel">Enter a password</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="field" id="field-reg-confirm">
+              <input class="field__input" type="password" id="regConfirm" name="confirm"
+                     placeholder=" " autocomplete="new-password" aria-required="true"
+                     aria-describedby="reg-confirm-err" />
+              <label class="field__label" for="regConfirm">Confirm password</label>
+              <div class="field__border"></div>
+              <div class="field__glow"></div>
+              <span class="field__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <span class="field__error" id="reg-confirm-err" role="alert"></span>
+            </div>
+
+            <!-- Terms -->
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="regTerms" aria-required="true" />
+              <span class="checkbox-box" aria-hidden="true">
+                <svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="checkbox-label">I agree to the <a href="#" class="form__link">Terms</a> &amp; <a href="#" class="form__link">Privacy Policy</a></span>
+            </label>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn--primary" id="registerBtn">
+              <span class="btn__text">Create Account</span>
+              <span class="btn__loader" aria-hidden="true"></span>
+              <span class="btn__ripple" aria-hidden="true"></span>
+              <div class="btn__shine" aria-hidden="true"></div>
+            </button>
+
+          </form>
+        </section>
+
+      </div><!-- /panels-track -->
+    </div><!-- /card-scene -->
+
+    <!-- ────── SUCCESS OVERLAY ────── -->
+    <div class="success-overlay" id="successOverlay" aria-hidden="true" role="status">
+      <div class="success-inner">
+        <div class="success-ring" aria-hidden="true">
+          <svg class="success-check" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="30" r="28" stroke="url(#sc1)" stroke-width="2"/>
+            <polyline class="check-line" points="18,30 26,38 42,22" stroke="url(#sc2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="sc1" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7DF9FF"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+              <linearGradient id="sc2" x1="18" y1="22" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7DF9FF"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="success-text" id="successText">Welcome back</p>
+        <p class="success-sub">Redirecting to your dashboard…</p>
+      </div>
+    </div>
+
+    <!-- ────── FOOTER ────── -->
+    <footer class="stage-footer">
+      <span>© 2025 AetherAuth</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="#">Privacy</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="#">Security</a>
+    </footer>
+
+  </main><!-- /stage -->
+
+  <script src="script.js"></script>
+</body>
+</html>
